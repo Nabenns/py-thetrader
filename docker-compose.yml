@@ -4,8 +4,7 @@ services:
     container_name: portal_bot
     restart: unless-stopped
     volumes:
-      - ./bot_activity.db:/app/bot_activity.db
-      - ./bot.log:/app/bot.log
+      - ./data:/app/data
     env_file:
       - .env
     # network_mode: "host" # Optional: if you need host networking, otherwise bridge is default

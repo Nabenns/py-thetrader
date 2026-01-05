@@ -14,13 +14,17 @@ import asyncio
 from dataclasses import dataclass
 from contextlib import contextmanager
 
+# Ensure data directory exists
+DATA_DIR = 'data'
+os.makedirs(DATA_DIR, exist_ok=True)
+
 # Setup logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
         logging.StreamHandler(),
-        logging.FileHandler('bot.log')
+        logging.FileHandler(os.path.join(DATA_DIR, 'bot.log'))
     ]
 )
 logger = logging.getLogger(__name__)
@@ -31,7 +35,9 @@ class TelegramTarget(TypedDict):
 
 class DatabaseManager:
     """Manages database operations for the bot."""
-    def __init__(self, db_path: str = 'bot_activity.db'):
+    def __init__(self, db_path: str = None):
+        if db_path is None:
+            db_path = os.path.join(DATA_DIR, 'bot_activity.db')
         self.db_path = db_path
         self._init_db()
 
