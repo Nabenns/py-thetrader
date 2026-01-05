@@ -1,7 +1,18 @@
 services:
-  portal-bot:
+  portal-v2:
     build: .
-    container_name: portal_bot
+    container_name: portal_v2
+    command: python portalv2.py
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+    env_file:
+      - .env
+
+  portal-mmf:
+    build: .
+    container_name: portal_mmf
+    command: python portalmmf.py
     restart: unless-stopped
     volumes:
       - ./data:/app/data
